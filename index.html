@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="ko">
+<html lang="id">
 <head>
 <meta charset="utf-8">
 <meta name="color-scheme" content="only light">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-
-
+ 
+ 
 <meta name="theme-color" content="#fff7ea">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -20,10 +20,10 @@
 <meta property="og:image" content="https://aaffffffffff123-lang.github.io/block-puzzle/og.png?v=1">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" data-i18n-content="game.title" content="블록 퍼즐">
+<meta property="og:image:alt" data-i18n-content="game.title" content="Puzzle Blok">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://aaffffffffff123-lang.github.io/block-puzzle/og.png?v=1">
-
+ 
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -50,43 +50,43 @@
     <span aria-hidden="true" data-i18n="rescue.ask"></span>
   </div>
   <div class="tools">
-    <button id="cutBtn" aria-pressed="false" data-i18n-aria-label="cut" aria-label="가위로 자르기" data-i18n-title="cut" title="가위로 자르기" hidden><svg viewBox="0 0 24 24"><circle cx="6" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M8.3 7.9 20 18.2M8.3 16.1 20 5.8"/></svg><b id="cutN"></b></button>
-    <button id="helpBtn" aria-pressed="false" data-i18n="hint">힌트</button>
+    <button id="cutBtn" aria-pressed="false" data-i18n-aria-label="cut" aria-label="Potong dengan gunting" data-i18n-title="cut" title="Potong dengan gunting" hidden><svg viewBox="0 0 24 24"><circle cx="6" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M8.3 7.9 20 18.2M8.3 16.1 20 5.8"/></svg><b id="cutN"></b></button>
+    <button id="helpBtn" aria-pressed="false" data-i18n="hint">Petunjuk</button>
     <span id="count"></span>
     <span id="saved" hidden data-i18n-title="rescue.saved"><span id="savedLbl" data-i18n="rescue.saved"></span><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="6.4" height="6.4" rx="1"/><rect x="1" y="8.6" width="6.4" height="6.4" rx="1"/><rect x="8.6" y="8.6" width="6.4" height="6.4" rx="1"/></svg> <span id="savedNum"></span> <small id="savedGoal"></small></span>
   </div>
 </footer>
 </main>
 <div class="dialog" id="pauseDlg"><div class="card">
-  <p class="sub" id="pauseSub">레벨 1</p><h2 data-i18n="pause">일시정지</h2>
-  <button class="primary" id="resumeBtn" data-i18n="resume">계속하기</button>
+  <p class="sub" id="pauseSub">Level 1</p><h2 data-i18n="pause">Jeda</h2>
+  <button class="primary" id="resumeBtn" data-i18n="resume">Lanjutkan</button>
   <button class="secondary" id="replayBtn" hidden data-i18n="replay">Pilih level</button>
   <button class="secondary" id="restartBtn" data-i18n="restart">Reset level</button>
-  <button class="secondary" id="upBtn" hidden data-i18n="bin.up">위로 올라가기</button>
-  <button class="secondary" id="downBtn" hidden data-i18n="bin.down">쓰레기통으로 내려가기</button>
+  <button class="secondary" id="upBtn" hidden data-i18n="bin.up">Naik ke atas</button>
+  <button class="secondary" id="downBtn" hidden data-i18n="bin.down">Turun ke tempat sampah</button>
 </div></div>
 <div class="dialog" id="redoDlg"><div class="card">
-  <p class="sub" id="redoSub">레벨 1</p><h2 data-i18n="restartPrompt">다시 할까요?</h2>
-  <button class="primary" id="redoYes" data-i18n="startOver">처음부터 다시 하기</button>
-  <button class="secondary" id="redoNo" data-i18n="resume">계속하기</button>
+  <p class="sub" id="redoSub">Level 1</p><h2 data-i18n="restartPrompt">Ulangi lagi?</h2>
+  <button class="primary" id="redoYes" data-i18n="startOver">Mulai dari awal</button>
+  <button class="secondary" id="redoNo" data-i18n="resume">Lanjutkan</button>
 </div></div>
 <div class="dialog" id="clearDlg"><div class="card">
-  <p class="sub" id="clearSub">레벨 1</p><h2 data-i18n="levelClear">레벨 클리어</h2>
-  <button class="primary" id="nextBtn" data-i18n="nextLevel">다음 레벨</button>
+  <p class="sub" id="clearSub">Level 1</p><h2 data-i18n="levelClear">Level selesai</h2>
+  <button class="primary" id="nextBtn" data-i18n="nextLevel">Level berikutnya</button>
 </div></div>
 <div class="dialog open" id="titleDlg"><div class="card title-card">
-  <h2 class="title-name" data-i18n="game.title">블록 퍼즐</h2>
-  <button class="primary" id="startBtn" data-i18n="start">시작하기</button>
+  <h2 class="title-name" data-i18n="game.title">Puzzle Blok</h2>
+  <button class="primary" id="startBtn" data-i18n="start">Mulai</button>
   <button class="secondary" id="titleReplayBtn" hidden data-i18n="replay">Pilih level</button>
   <button class="secondary" id="titleResetBtn">Reset level</button>
   <fieldset class="effects-setting" id="effectsSetting">
-    <legend data-i18n="settings.effects">연출 모드</legend>
+    <legend data-i18n="settings.effects">Mode efek</legend>
     <div class="effects-options">
       <label><input type="radio" name="splash" value="classic"><span>
-        <canvas width="96" height="96" aria-hidden="true"></canvas><b data-i18n="settings.classic">이전 버전</b>
+        <canvas width="96" height="96" aria-hidden="true"></canvas><b data-i18n="settings.classic">Versi lama</b>
       </span></label>
       <label><input type="radio" name="splash" value="current" checked><span>
-        <canvas width="96" height="96" aria-hidden="true"></canvas><b data-i18n="settings.current">현재 버전</b>
+        <canvas width="96" height="96" aria-hidden="true"></canvas><b data-i18n="settings.current">Versi saat ini</b>
       </span></label>
     </div>
   </fieldset>
@@ -103,18 +103,19 @@
   <input id="themeImageInput" type="file" accept="image/*" aria-label="Pilih gambar custom" hidden>
 </div></div>
 <div class="dialog" id="pickDlg"><div class="card pick-card">
-  <h2 data-i18n="replay">지난 판 다시 하기</h2>
+  <h2 data-i18n="replay">Main ulang level sebelumnya</h2>
   <div class="levels" id="levelGrid"></div>
-  <button class="secondary" id="pickBack" data-i18n="back">돌아가기</button>
+  <button class="secondary" id="pickBack" data-i18n="back">Kembali</button>
 </div></div>
-<button id="reload" data-i18n="reload">화면을 다시 불러오기</button>
-
-
-
-
-
-
-
+<button id="reload" data-i18n="reload">Muat ulang layar ny</button>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
   <script src="script.js"></script>
 </body>
 </html>
+ 
