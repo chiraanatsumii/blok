@@ -1,76 +1,71 @@
 
-<!DOCTYPE html>
-<html lang="id">
+<!doctype html>
+<html lang="ko">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Flower Snowfall 🌸</title>
+<meta charset="utf-8">
+<meta name="color-scheme" content="only light">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#fff7ea">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 
-<style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+<title data-i18n="game.title">blok</title>
+<meta name="description" content="">
+
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=1">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=1">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="blok">
+<meta property="og:description" content="">
+<meta property="og:url" content="https://aaffffffffff123-lang.github.io/block-puzzle/">
+<meta property="og:image" content="https://aaffffffffff123-lang.github.io/block-puzzle/og.png?v=1">
+
+<link rel="stylesheet" href="style.css">
+
+<!-- FLOWER SNOWFALL STYLE -->
+<style id="flower-snowfall-style">
+#flowerSnowfall{
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:2;
+  contain:strict;
 }
 
-body {
-  height: 100vh;
-  overflow: hidden;
-  background: linear-gradient(
-    180deg,
-    #fff0f7,
-    #fce0ed,
-    #f8d4e7
-  );
-  font-family: Arial, sans-serif;
+#flowerSnowfall .snow-petal{
+  position:absolute;
+  top:-35px;
+  left:var(--left);
+  font-size:var(--size);
+  opacity:0;
+  animation:flowerSnowFall var(--duration) linear var(--delay) infinite;
+  filter:drop-shadow(0 1px 2px #b75d8b35);
+  will-change:transform;
 }
 
-h1 {
-  position: absolute;
-  top: 42%;
-  width: 100%;
-  text-align: center;
-  color: #c05b89;
-  font-size: 32px;
-  z-index: 2;
-}
-
-p {
-  position: absolute;
-  top: 52%;
-  width: 100%;
-  text-align: center;
-  color: #bd7799;
-  z-index: 2;
-}
-
-.flower {
-  position: absolute;
-  top: -50px;
-  animation: falling linear infinite;
-  user-select: none;
-  pointer-events: none;
-}
-
-@keyframes falling {
-  0% {
-    transform: translateY(-50px) rotate(0deg);
-    opacity: 0;
+@keyframes flowerSnowFall{
+  0%{
+    transform:translate3d(0,-35px,0) rotate(0deg);
+    opacity:0;
   }
-
-  10% {
-    opacity: 1;
+  8%{
+    opacity:var(--opacity);
   }
-
-  50% {
-    transform: translateY(50vh) translateX(60px)
-               rotate(180deg);
+  50%{
+    transform:translate3d(var(--drift),52vh,0) rotate(190deg);
   }
+  100%{
+    transform:translate3d(var(--driftEnd),110vh,0) rotate(390deg);
+    opacity:0;
+  }
+}
 
-  100% {
-    transform: translateY(110vh) translateX(-50px)
-               rotate(360deg);
-    opacity: 0;
+@media(prefers-reduced-motion:reduce){
+  #flowerSnowfall .snow-petal{
+    animation:none;
+    display:none;
   }
 }
 </style>
@@ -78,37 +73,249 @@ p {
 
 <body>
 
-<h1>🌸 Flower Garden 🌸</h1>
-<p>A little world of falling flowers ✨</p>
+<!-- LAPISAN ANIMASI BUNGA -->
+<div id="flowerSnowfall" aria-hidden="true"></div>
 
-<script>
-const flowers = ["🌸", "🌷", "🌼", "✿", "❀"];
+<main>
 
-function createFlower() {
-  const flower = document.createElement("div");
+<header>
+  <div class="brand">
+    <h1 data-i18n="game.title">blok</h1>
+  </div>
 
-  flower.className = "flower";
-  flower.innerHTML =
-    flowers[Math.floor(Math.random() * flowers.length)];
+  <div id="levelLabel">레벨 1</div>
 
-  flower.style.left = Math.random() * 100 + "vw";
-  flower.style.fontSize =
-    (12 + Math.random() * 20) + "px";
+  <nav>
+    <button id="undoBtn" disabled>
+      <svg viewBox="0 0 24 24">
+        <path d="M9 6 4 11l5 5"/>
+        <path d="M4.5 11H14a5.5 5.5 0 0 1 0 11h-3"/>
+      </svg>
+    </button>
 
-  flower.style.animationDuration =
-    (5 + Math.random() * 7) + "s";
+    <button id="redoBtn" disabled>
+      <svg viewBox="0 0 24 24">
+        <path d="M20.5 4.5v5h-5"/>
+        <path d="M19.4 14.3A7.8 7.8 0 1 1 17.6 6.2l2.9 3.3"/>
+      </svg>
+    </button>
 
-  flower.style.animationDelay = "0s";
+    <button id="soundBtn">
+      <svg viewBox="0 0 24 24">
+        <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/>
+      </svg>
+    </button>
 
-  document.body.appendChild(flower);
+    <button id="pauseBtn">
+      <svg viewBox="0 0 24 24">
+        <path d="M8.5 6v12M15.5 6v12"/>
+      </svg>
+    </button>
+  </nav>
+</header>
 
-  setTimeout(() => {
-    flower.remove();
-  }, 13000);
-}
+<section id="stage">
+  <canvas id="scene" tabindex="-1"></canvas>
+  <div id="fade"></div>
+  <button id="skipKiln" type="button" hidden>건너뛰기</button>
+</section>
 
-setInterval(createFlower, 250);
+<footer>
+  <div class="hint-slot">
+    <span id="hint" role="status"></span>
+    <span aria-hidden="true" data-i18n="hint.aim"></span>
+    <span aria-hidden="true" data-i18n="hint.fill"></span>
+    <span aria-hidden="true" data-i18n="rescue.ask"></span>
+  </div>
+
+  <div class="tools">
+    <button id="cutBtn" hidden>
+      ✂ <b id="cutN"></b>
+    </button>
+    <button id="helpBtn">힌트</button>
+    <span id="count"></span>
+    <span id="saved" hidden>
+      <span id="savedLbl"></span>
+      <span id="savedNum"></span>
+      <small id="savedGoal"></small>
+    </span>
+  </div>
+</footer>
+
+</main>
+
+<!-- PAUSE MENU -->
+<div class="dialog" id="pauseDlg">
+  <div class="card">
+    <p class="sub" id="pauseSub">레벨 1</p>
+    <h2 data-i18n="pause">일시정지</h2>
+    <button class="primary" id="resumeBtn">계속하기</button>
+    <button class="secondary" id="replayBtn" hidden>Pilih level</button>
+    <button class="secondary" id="restartBtn">Reset level</button>
+    <button class="secondary" id="upBtn" hidden>위로 올라가기</button>
+    <button class="secondary" id="downBtn" hidden>쓰레기통으로 내려가기</button>
+  </div>
+</div>
+
+<!-- RESTART MENU -->
+<div class="dialog" id="redoDlg">
+  <div class="card">
+    <p class="sub" id="redoSub">레벨 1</p>
+    <h2 data-i18n="restartPrompt">다시 할까요?</h2>
+    <button class="primary" id="redoYes">처음부터 다시 하기</button>
+    <button class="secondary" id="redoNo">계속하기</button>
+  </div>
+</div>
+
+<!-- LEVEL CLEAR -->
+<div class="dialog" id="clearDlg">
+  <div class="card">
+    <p class="sub" id="clearSub">레벨 1</p>
+    <h2 data-i18n="levelClear">레벨 클리어</h2>
+    <button class="primary" id="nextBtn">다음 레벨</button>
+  </div>
+</div>
+
+<!-- START MENU -->
+<div class="dialog open" id="titleDlg">
+  <div class="card title-card">
+    <h2 class="title-name" data-i18n="game.title">블록 퍼즐</h2>
+
+    <button class="primary" id="startBtn">시작하기</button>
+    <button class="secondary" id="titleReplayBtn" hidden>Pilih level</button>
+    <button class="secondary" id="titleResetBtn">Reset level</button>
+
+    <fieldset class="effects-setting" id="effectsSetting">
+      <legend>연출 모드</legend>
+      <div class="effects-options">
+        <label>
+          <input type="radio" name="splash" value="classic">
+          <span><canvas width="96" height="96"></canvas> 이전 버전</span>
+        </label>
+        <label>
+          <input type="radio" name="splash" value="current" checked>
+          <span><canvas width="96" height="96"></canvas> 현재 버전</span>
+        </label>
+      </div>
+    </fieldset>
+
+    <fieldset class="theme-setting" id="themeSetting">
+      <legend>Tema blok</legend>
+      <div class="theme-options">
+        <label>
+          <input type="radio" name="blockTheme" value="original">
+          <span><i class="theme-swatch theme-original"></i>Asli</span>
+        </label>
+        <label>
+          <input type="radio" name="blockTheme" value="polkadot">
+          <span><i class="theme-swatch theme-polkadot"></i>Polkadot</span>
+        </label>
+        <label>
+          <input type="radio" name="blockTheme" value="paper">
+          <span><i class="theme-swatch theme-paper"></i>Kertas</span>
+        </label>
+        <button id="customThemeButton" type="button">
+          Custom
+        </button>
+      </div>
+      <span id="themeStatus"></span>
+    </fieldset>
+
+    <input id="themeImageInput" type="file" accept="image/*" hidden>
+  </div>
+</div>
+
+<!-- LEVEL SELECT -->
+<div class="dialog" id="pickDlg">
+  <div class="card pick-card">
+    <h2 data-i18n="replay">지난 판 다시 하기</h2>
+    <div class="levels" id="levelGrid"></div>
+    <button class="secondary" id="pickBack">돌아가기</button>
+  </div>
+</div>
+
+<button id="reload" data-i18n="reload">
+  화면을 다시 불러오기
+</button>
+
+<!-- FLOWER SNOWFALL ANIMATION -->
+<script id="flower-snowfall-script">
+(()=>{
+  const layer=document.getElementById('flowerSnowfall');
+
+  if(
+    !layer ||
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  ) return;
+
+  const symbols=['🌸','🌸','🌷','✿','❀'];
+
+  function addPetal(){
+
+    if(layer.childElementCount>38) return;
+
+    const el=document.createElement('span');
+
+    el.className='snow-petal';
+
+    el.textContent=
+      symbols[Math.floor(Math.random()*symbols.length)];
+
+    el.style.setProperty(
+      '--left',
+      (Math.random()*100)+'%'
+    );
+
+    el.style.setProperty(
+      '--size',
+      (11+Math.random()*13)+'px'
+    );
+
+    el.style.setProperty(
+      '--duration',
+      (7+Math.random()*8)+'s'
+    );
+
+    el.style.setProperty(
+      '--delay',
+      '-'+(Math.random()*8)+'s'
+    );
+
+    el.style.setProperty(
+      '--drift',
+      (Math.random()*110-55)+'px'
+    );
+
+    el.style.setProperty(
+      '--driftEnd',
+      (Math.random()*100-50)+'px'
+    );
+
+    el.style.setProperty(
+      '--opacity',
+      (0.48+Math.random()*0.42).toFixed(2)
+    );
+
+    layer.appendChild(el);
+
+    el.addEventListener(
+      'animationend',
+      ()=>el.remove(),
+      {once:true}
+    );
+  }
+
+  for(let i=0;i<24;i++){
+    addPetal();
+  }
+
+  window.setInterval(addPetal,420);
+
+})();
 </script>
+
+<!-- GAME ENGINE -->
+<script src="script.js"></script>
 
 </body>
 </html>
