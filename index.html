@@ -1,125 +1,47 @@
-
 <!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="color-scheme" content="only light">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+
+
 <meta name="theme-color" content="#fff7ea">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-
 <title data-i18n="game.title">blok</title>
 <meta name="description" content="">
-
 <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=1">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=1">
-
 <meta property="og:type" content="website">
-<meta property="og:title" content="blok">
+<meta property="og:title" data-i18n-content="game.title" content="blok">
 <meta property="og:description" content="">
 <meta property="og:url" content="https://aaffffffffff123-lang.github.io/block-puzzle/">
 <meta property="og:image" content="https://aaffffffffff123-lang.github.io/block-puzzle/og.png?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" data-i18n-content="game.title" content="블록 퍼즐">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://aaffffffffff123-lang.github.io/block-puzzle/og.png?v=1">
 
-<link rel="stylesheet" href="style.css">
-
-<!-- FLOWER SNOWFALL STYLE -->
-<style id="flower-snowfall-style">
-#flowerSnowfall{
-  position:fixed;
-  inset:0;
-  overflow:hidden;
-  pointer-events:none;
-  z-index:2;
-  contain:strict;
-}
-
-#flowerSnowfall .snow-petal{
-  position:absolute;
-  top:-35px;
-  left:var(--left);
-  font-size:var(--size);
-  opacity:0;
-  animation:flowerSnowFall var(--duration) linear var(--delay) infinite;
-  filter:drop-shadow(0 1px 2px #b75d8b35);
-  will-change:transform;
-}
-
-@keyframes flowerSnowFall{
-  0%{
-    transform:translate3d(0,-35px,0) rotate(0deg);
-    opacity:0;
-  }
-  8%{
-    opacity:var(--opacity);
-  }
-  50%{
-    transform:translate3d(var(--drift),52vh,0) rotate(190deg);
-  }
-  100%{
-    transform:translate3d(var(--driftEnd),110vh,0) rotate(390deg);
-    opacity:0;
-  }
-}
-
-@media(prefers-reduced-motion:reduce){
-  #flowerSnowfall .snow-petal{
-    animation:none;
-    display:none;
-  }
-}
-</style>
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-
-<!-- LAPISAN ANIMASI BUNGA -->
-<div id="flowerSnowfall" aria-hidden="true"></div>
-
 <main>
-
 <header>
   <div class="brand">
     <h1 data-i18n="game.title">blok</h1>
   </div>
-
   <div id="levelLabel">레벨 1</div>
-
   <nav>
-    <button id="undoBtn" disabled>
-      <svg viewBox="0 0 24 24">
-        <path d="M9 6 4 11l5 5"/>
-        <path d="M4.5 11H14a5.5 5.5 0 0 1 0 11h-3"/>
-      </svg>
-    </button>
-
-    <button id="redoBtn" disabled>
-      <svg viewBox="0 0 24 24">
-        <path d="M20.5 4.5v5h-5"/>
-        <path d="M19.4 14.3A7.8 7.8 0 1 1 17.6 6.2l2.9 3.3"/>
-      </svg>
-    </button>
-
-    <button id="soundBtn">
-      <svg viewBox="0 0 24 24">
-        <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/>
-      </svg>
-    </button>
-
-    <button id="pauseBtn">
-      <svg viewBox="0 0 24 24">
-        <path d="M8.5 6v12M15.5 6v12"/>
-      </svg>
-    </button>
+    <button id="undoBtn" data-i18n-aria-label="undo" aria-label="마지막 배치 되돌리기" data-i18n-title="undo" title="마지막 배치 되돌리기" disabled><svg viewBox="0 0 24 24"><path d="M9 6 4 11l5 5"/><path d="M4.5 11H14a5.5 5.5 0 0 1 0 11h-3"/></svg></button>
+    <button id="redoBtn" data-i18n-aria-label="restart" aria-label="이 판 다시 하기" data-i18n-title="restart" title="이 판 다시 하기" disabled><svg viewBox="0 0 24 24"><path d="M20.5 4.5v5h-5"/><path d="M19.4 14.3A7.8 7.8 0 1 1 17.6 6.2l2.9 3.3"/></svg></button>
+    <button id="soundBtn" data-i18n-aria-label="sound" aria-label="소리" data-i18n-title="sound" title="소리"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" stroke-width="1.6"/><path id="waves" d="M15.5 9q2.2 3 0 6M18.5 6.5q4 5.5 0 11"/></svg></button>
+    <button id="pauseBtn" data-i18n-aria-label="pause" aria-label="일시정지" data-i18n-title="pause" title="일시정지"><svg viewBox="0 0 24 24"><path d="M8.5 6v12M15.5 6v12" stroke-width="3.2"/></svg></button>
   </nav>
 </header>
-
-<section id="stage">
-  <canvas id="scene" tabindex="-1"></canvas>
-  <div id="fade"></div>
-  <button id="skipKiln" type="button" hidden>건너뛰기</button>
+<section id="stage"><canvas id="scene" tabindex="-1"></canvas><div id="fade"></div><button id="skipKiln" type="button" hidden data-i18n="bin.skip">건너뛰기</button>
 </section>
-
 <footer>
   <div class="hint-slot">
     <span id="hint" role="status"></span>
@@ -127,195 +49,72 @@
     <span aria-hidden="true" data-i18n="hint.fill"></span>
     <span aria-hidden="true" data-i18n="rescue.ask"></span>
   </div>
-
   <div class="tools">
-    <button id="cutBtn" hidden>
-      ✂ <b id="cutN"></b>
-    </button>
-    <button id="helpBtn">힌트</button>
+    <button id="cutBtn" aria-pressed="false" data-i18n-aria-label="cut" aria-label="가위로 자르기" data-i18n-title="cut" title="가위로 자르기" hidden><svg viewBox="0 0 24 24"><circle cx="6" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M8.3 7.9 20 18.2M8.3 16.1 20 5.8"/></svg><b id="cutN"></b></button>
+    <button id="helpBtn" aria-pressed="false" data-i18n="hint">힌트</button>
     <span id="count"></span>
-    <span id="saved" hidden>
-      <span id="savedLbl"></span>
-      <span id="savedNum"></span>
-      <small id="savedGoal"></small>
-    </span>
+    <span id="saved" hidden data-i18n-title="rescue.saved"><span id="savedLbl" data-i18n="rescue.saved"></span><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="6.4" height="6.4" rx="1"/><rect x="1" y="8.6" width="6.4" height="6.4" rx="1"/><rect x="8.6" y="8.6" width="6.4" height="6.4" rx="1"/></svg> <span id="savedNum"></span> <small id="savedGoal"></small></span>
   </div>
 </footer>
-
 </main>
+<div class="dialog" id="pauseDlg"><div class="card">
+  <p class="sub" id="pauseSub">레벨 1</p><h2 data-i18n="pause">일시정지</h2>
+  <button class="primary" id="resumeBtn" data-i18n="resume">계속하기</button>
+  <button class="secondary" id="replayBtn" hidden data-i18n="replay">Pilih level</button>
+  <button class="secondary" id="restartBtn" data-i18n="restart">Reset level</button>
+  <button class="secondary" id="upBtn" hidden data-i18n="bin.up">위로 올라가기</button>
+  <button class="secondary" id="downBtn" hidden data-i18n="bin.down">쓰레기통으로 내려가기</button>
+</div></div>
+<div class="dialog" id="redoDlg"><div class="card">
+  <p class="sub" id="redoSub">레벨 1</p><h2 data-i18n="restartPrompt">다시 할까요?</h2>
+  <button class="primary" id="redoYes" data-i18n="startOver">처음부터 다시 하기</button>
+  <button class="secondary" id="redoNo" data-i18n="resume">계속하기</button>
+</div></div>
+<div class="dialog" id="clearDlg"><div class="card">
+  <p class="sub" id="clearSub">레벨 1</p><h2 data-i18n="levelClear">레벨 클리어</h2>
+  <button class="primary" id="nextBtn" data-i18n="nextLevel">다음 레벨</button>
+</div></div>
+<div class="dialog open" id="titleDlg"><div class="card title-card">
+  <h2 class="title-name" data-i18n="game.title">블록 퍼즐</h2>
+  <button class="primary" id="startBtn" data-i18n="start">시작하기</button>
+  <button class="secondary" id="titleReplayBtn" hidden data-i18n="replay">Pilih level</button>
+  <button class="secondary" id="titleResetBtn">Reset level</button>
+  <fieldset class="effects-setting" id="effectsSetting">
+    <legend data-i18n="settings.effects">연출 모드</legend>
+    <div class="effects-options">
+      <label><input type="radio" name="splash" value="classic"><span>
+        <canvas width="96" height="96" aria-hidden="true"></canvas><b data-i18n="settings.classic">이전 버전</b>
+      </span></label>
+      <label><input type="radio" name="splash" value="current" checked><span>
+        <canvas width="96" height="96" aria-hidden="true"></canvas><b data-i18n="settings.current">현재 버전</b>
+      </span></label>
+    </div>
+  </fieldset>
+  <fieldset class="theme-setting" id="themeSetting">
+    <legend>Tema blok</legend>
+    <div class="theme-options">
+      <label><input type="radio" name="blockTheme" value="original"><span><i class="theme-swatch theme-original"></i><b>Asli</b></span></label>
+      <label><input type="radio" name="blockTheme" value="polkadot"><span><i class="theme-swatch theme-polkadot"></i><b>Polkadot</b></span></label>
+      <label><input type="radio" name="blockTheme" value="paper"><span><i class="theme-swatch theme-paper"></i><b>Kertas</b></span></label>
+      <button id="customThemeButton" class="theme-custom-option" type="button" aria-label="Custom" aria-pressed="false"><span><i class="theme-swatch theme-custom"></i><b>Custom</b></span></button>
+    </div>
+    <span id="themeStatus" role="status" aria-live="polite"></span>
+  </fieldset>
+  <input id="themeImageInput" type="file" accept="image/*" aria-label="Pilih gambar custom" hidden>
+</div></div>
+<div class="dialog" id="pickDlg"><div class="card pick-card">
+  <h2 data-i18n="replay">지난 판 다시 하기</h2>
+  <div class="levels" id="levelGrid"></div>
+  <button class="secondary" id="pickBack" data-i18n="back">돌아가기</button>
+</div></div>
+<button id="reload" data-i18n="reload">화면을 다시 불러오기</button>
 
-<!-- PAUSE MENU -->
-<div class="dialog" id="pauseDlg">
-  <div class="card">
-    <p class="sub" id="pauseSub">레벨 1</p>
-    <h2 data-i18n="pause">일시정지</h2>
-    <button class="primary" id="resumeBtn">계속하기</button>
-    <button class="secondary" id="replayBtn" hidden>Pilih level</button>
-    <button class="secondary" id="restartBtn">Reset level</button>
-    <button class="secondary" id="upBtn" hidden>위로 올라가기</button>
-    <button class="secondary" id="downBtn" hidden>쓰레기통으로 내려가기</button>
-  </div>
-</div>
 
-<!-- RESTART MENU -->
-<div class="dialog" id="redoDlg">
-  <div class="card">
-    <p class="sub" id="redoSub">레벨 1</p>
-    <h2 data-i18n="restartPrompt">다시 할까요?</h2>
-    <button class="primary" id="redoYes">처음부터 다시 하기</button>
-    <button class="secondary" id="redoNo">계속하기</button>
-  </div>
-</div>
 
-<!-- LEVEL CLEAR -->
-<div class="dialog" id="clearDlg">
-  <div class="card">
-    <p class="sub" id="clearSub">레벨 1</p>
-    <h2 data-i18n="levelClear">레벨 클리어</h2>
-    <button class="primary" id="nextBtn">다음 레벨</button>
-  </div>
-</div>
 
-<!-- START MENU -->
-<div class="dialog open" id="titleDlg">
-  <div class="card title-card">
-    <h2 class="title-name" data-i18n="game.title">블록 퍼즐</h2>
 
-    <button class="primary" id="startBtn">시작하기</button>
-    <button class="secondary" id="titleReplayBtn" hidden>Pilih level</button>
-    <button class="secondary" id="titleResetBtn">Reset level</button>
 
-    <fieldset class="effects-setting" id="effectsSetting">
-      <legend>연출 모드</legend>
-      <div class="effects-options">
-        <label>
-          <input type="radio" name="splash" value="classic">
-          <span><canvas width="96" height="96"></canvas> 이전 버전</span>
-        </label>
-        <label>
-          <input type="radio" name="splash" value="current" checked>
-          <span><canvas width="96" height="96"></canvas> 현재 버전</span>
-        </label>
-      </div>
-    </fieldset>
 
-    <fieldset class="theme-setting" id="themeSetting">
-      <legend>Tema blok</legend>
-      <div class="theme-options">
-        <label>
-          <input type="radio" name="blockTheme" value="original">
-          <span><i class="theme-swatch theme-original"></i>Asli</span>
-        </label>
-        <label>
-          <input type="radio" name="blockTheme" value="polkadot">
-          <span><i class="theme-swatch theme-polkadot"></i>Polkadot</span>
-        </label>
-        <label>
-          <input type="radio" name="blockTheme" value="paper">
-          <span><i class="theme-swatch theme-paper"></i>Kertas</span>
-        </label>
-        <button id="customThemeButton" type="button">
-          Custom
-        </button>
-      </div>
-      <span id="themeStatus"></span>
-    </fieldset>
-
-    <input id="themeImageInput" type="file" accept="image/*" hidden>
-  </div>
-</div>
-
-<!-- LEVEL SELECT -->
-<div class="dialog" id="pickDlg">
-  <div class="card pick-card">
-    <h2 data-i18n="replay">지난 판 다시 하기</h2>
-    <div class="levels" id="levelGrid"></div>
-    <button class="secondary" id="pickBack">돌아가기</button>
-  </div>
-</div>
-
-<button id="reload" data-i18n="reload">
-  화면을 다시 불러오기
-</button>
-
-<!-- FLOWER SNOWFALL ANIMATION -->
-<script id="flower-snowfall-script">
-(()=>{
-  const layer=document.getElementById('flowerSnowfall');
-
-  if(
-    !layer ||
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  ) return;
-
-  const symbols=['🌸','🌸','🌷','✿','❀'];
-
-  function addPetal(){
-
-    if(layer.childElementCount>38) return;
-
-    const el=document.createElement('span');
-
-    el.className='snow-petal';
-
-    el.textContent=
-      symbols[Math.floor(Math.random()*symbols.length)];
-
-    el.style.setProperty(
-      '--left',
-      (Math.random()*100)+'%'
-    );
-
-    el.style.setProperty(
-      '--size',
-      (11+Math.random()*13)+'px'
-    );
-
-    el.style.setProperty(
-      '--duration',
-      (7+Math.random()*8)+'s'
-    );
-
-    el.style.setProperty(
-      '--delay',
-      '-'+(Math.random()*8)+'s'
-    );
-
-    el.style.setProperty(
-      '--drift',
-      (Math.random()*110-55)+'px'
-    );
-
-    el.style.setProperty(
-      '--driftEnd',
-      (Math.random()*100-50)+'px'
-    );
-
-    el.style.setProperty(
-      '--opacity',
-      (0.48+Math.random()*0.42).toFixed(2)
-    );
-
-    layer.appendChild(el);
-
-    el.addEventListener(
-      'animationend',
-      ()=>el.remove(),
-      {once:true}
-    );
-  }
-
-  for(let i=0;i<24;i++){
-    addPetal();
-  }
-
-  window.setInterval(addPetal,420);
-
-})();
-</script>
-
-<!-- GAME ENGINE -->
-<script src="script.js"></script>
-
+  <script src="script.js"></script>
 </body>
 </html>
